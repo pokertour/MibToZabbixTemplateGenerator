@@ -841,7 +841,7 @@ class MainWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(14)
+        layout.setSpacing(8)
         self.heading(
             layout,
             "Scanner un équipement",
@@ -885,6 +885,7 @@ class MainWindow(QMainWindow):
         self.v3_panel = QWidget()
         v3 = QFormLayout(self.v3_panel)
         v3.setContentsMargins(0, 8, 0, 0)
+        v3.setVerticalSpacing(4)
         self.username = line()
         self.security = combo(["noAuthNoPriv", "authNoPriv", "authPriv"])
         self.auth_protocol = combo(["SHA256", "SHA", "MD5"])

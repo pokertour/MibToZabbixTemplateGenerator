@@ -1,8 +1,9 @@
-MIB Studio 2.4.0 modernise le générateur de modèles Zabbix avec une interface compacte en français et en anglais, des diagnostics SNMP intégrés et la construction de modèles sans MIB.
+MIB Studio 2.4.1 modernise le générateur de modèles Zabbix avec une interface compacte en français et en anglais, des diagnostics SNMP intégrés et la construction de modèles sans MIB.
 
 ## Nouveautés
 
 - Interface Qt compacte : tableau sur toute la largeur, colonnes ajustées, détails à la demande et réglages avancés séparés.
+- Espacement du panneau SNMPv3 ajusté pour conserver au moins cinq lignes de résultats à 1280 × 720, y compris sous Windows.
 - Import de MIB et de leurs dépendances, résolution des OID et retrait des MIB depuis le projet.
 - Scan SNMP v1/v2c/v3 à partir de l’IP et des identifiants, avec GET/WALK, IPv4/IPv6, délais, arrêt et export CSV.
 - Valeurs, états SNMP et instances de tables actualisés en direct face aux objets de la MIB.
