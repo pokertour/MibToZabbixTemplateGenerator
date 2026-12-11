@@ -1,0 +1,66 @@
+STUDIO-MIB DEFINITIONS ::= BEGIN
+IMPORTS enterprises, OBJECT-TYPE, MODULE-IDENTITY, NOTIFICATION-TYPE, Counter64, Integer32
+ FROM SNMPv2-SMI
+ TEXTUAL-CONVENTION FROM SNMPv2-TC;
+studio MODULE-IDENTITY
+ LAST-UPDATED "202601010000Z"
+ ORGANIZATION "Test"
+ CONTACT-INFO "Test"
+ DESCRIPTION "Offline test fixture"
+ ::= { enterprises 99999 }
+-- This is intentionally a forward reference.
+reading OBJECT-TYPE
+ SYNTAX Temperature
+ UNITS "°C"
+ MAX-ACCESS read-only
+ STATUS current
+ DESCRIPTION "Temperature -- sensor. Literal ::= { wrong 99 } is not an assignment."
+ ::= { studio 2 }
+Temperature ::= TEXTUAL-CONVENTION
+ DISPLAY-HINT "d-1"
+ STATUS current
+ DESCRIPTION "Tenths of degrees"
+ SYNTAX Integer32
+sensorTable OBJECT-TYPE
+ SYNTAX SEQUENCE OF SensorEntry
+ MAX-ACCESS not-accessible
+ STATUS current
+ DESCRIPTION "Sensors"
+ ::= { studio 1 }
+sensorEntry OBJECT-TYPE
+ SYNTAX SensorEntry
+ MAX-ACCESS not-accessible
+ STATUS current
+ DESCRIPTION "One sensor"
+ INDEX { sensorIndex }
+ ::= { sensorTable 1 }
+SensorEntry ::= SEQUENCE { sensorIndex Integer32, sensorState INTEGER }
+sensorIndex OBJECT-TYPE
+ SYNTAX Integer32
+ MAX-ACCESS not-accessible
+ STATUS current
+ DESCRIPTION "Index"
+ ::= { sensorEntry 1 }
+sensorState OBJECT-TYPE
+ SYNTAX INTEGER { off(0), on(1), failed(-1) }
+ MAX-ACCESS read-only
+ STATUS current
+ DESCRIPTION "State"
+ ::= { sensorEntry 2 }
+sensorEnergy OBJECT-TYPE
+ SYNTAX Counter64
+ MAX-ACCESS read-only
+ STATUS current
+ DESCRIPTION "Total energy"
+ ::= { sensorEntry 3 }
+sensorAlert NOTIFICATION-TYPE
+ OBJECTS { sensorState }
+ STATUS current
+ DESCRIPTION "State changed"
+ ::= { studio 0 1 }
+sensorOld TRAP-TYPE
+ ENTERPRISE studio
+ VARIABLES { sensorState }
+ DESCRIPTION "Legacy notification"
+ ::= 2
+END

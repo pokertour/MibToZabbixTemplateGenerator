@@ -1,3 +1,4 @@
-pyyaml
-customtkinter
-packaging
+PySide6-Essentials==6.12.1
+PyYAML==6.0.4
+pysnmp==7.1.35
+cryptography==51.0.1
